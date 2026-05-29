@@ -1,0 +1,39 @@
+<div class="modal checkout-modal" id="checkoutModal">
+  <button class="modal-close" id="checkoutClose">✕</button>
+  <div class="modal-title">📦 Datos de Entrega</div>
+
+  <div class="form-group"><label>Nombre completo</label><input type="text" id="coNombre" placeholder="Tu nombre completo" /></div>
+  <div class="form-group"><label>Número de contacto</label><input type="tel" id="coContacto" placeholder="+57 300 000 0000" /></div>
+  <div class="form-group"><label>Dirección de entrega</label><input type="text" id="coDireccion" placeholder="Ciudad, dirección completa" /></div>
+
+  <div class="form-group">
+    <label>Modalidad de pago y envío</label>
+    <div class="modalidad-grid">
+      <label class="modalidad-card" data-modalidad="anticipado">
+        <input type="radio" name="modalidad" value="anticipado" />
+        <div class="modalidad-icon">💳</div>
+        <div class="modalidad-name">Pago Anticipado</div>
+        <div class="modalidad-sub">Transferencia / Nequi · Daviplata</div>
+        <div class="modalidad-bonus">🎉 Envío GRATIS en Bogotá</div>
+      </label>
+      <label class="modalidad-card" data-modalidad="contraentrega">
+        <input type="radio" name="modalidad" value="contraentrega" />
+        <div class="modalidad-icon">🚚</div>
+        <div class="modalidad-name">Contraentrega</div>
+        <div class="modalidad-sub">Pagas al recibir en Bogotá</div>
+        <div class="modalidad-bonus">+ $10.000 envío</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-group"><label>Observaciones (opcional)</label><textarea id="coObs" placeholder="Instrucciones especiales, referencias..."></textarea></div>
+
+  <div class="checkout-summary" id="checkoutSummary">
+    <div class="summary-row"><span>Subtotal productos</span><span id="sumSubtotal">$0</span></div>
+    <div class="summary-row"><span>Envío</span><span id="sumEnvio">—</span></div>
+    <div class="summary-row total"><span>Total</span><span id="sumTotal">$0</span></div>
+  </div>
+
+  <div class="form-error" id="checkoutError"></div>
+  <button class="form-submit" id="submitCheckoutBtn" style="background:linear-gradient(135deg,#25d366,#128C7E)">📲 Enviar Pedido por WhatsApp</button>
+</div>

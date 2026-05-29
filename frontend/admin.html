@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚙️ Panel Admin · TRI TITAN NOVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/admin.css" />
+</head>
+<body data-app="admin">
+
+  <div data-component="admin/login"></div>
+
+  <div id="adminLayout" style="display:none;width:100%">
+    <div data-component="admin/sidebar"></div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-user" id="topbarUser"></div>
+      </div>
+      <div class="content">
+        <div data-component="admin/panel-dashboard"></div>
+        <div data-component="admin/panel-products"></div>
+        <div data-component="admin/panel-categories"></div>
+        <div data-component="admin/panel-users"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/loader.js"></script>
+</body>
+</html>

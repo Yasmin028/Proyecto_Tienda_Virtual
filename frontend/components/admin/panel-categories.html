@@ -1,0 +1,30 @@
+<div class="panel" id="panel-categories">
+  <div class="panel-header">
+    <div class="panel-title">🏷️ Categorías</div>
+    <button class="btn-primary" id="btnNewCat">+ Nueva Categoría</button>
+  </div>
+  <div id="catFormWrap" style="display:none;margin-bottom:24px">
+    <div class="form-panel">
+      <h3 style="font-family:'Rajdhani',sans-serif;margin-bottom:20px;font-size:1.1rem" id="catFormTitle">Nueva Categoría</h3>
+      <input type="hidden" id="editCatId" />
+      <div class="form-row">
+        <div class="form-group"><label>NOMBRE *</label><input type="text" id="cNombre" placeholder="Ej: Tecnología" /></div>
+        <div class="form-group"><label>SLUG *</label><input type="text" id="cSlug" placeholder="Ej: tecnologia" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>ÍCONO (EMOJI)</label><input type="text" id="cIcono" placeholder="📱" /></div>
+        <div class="form-group"><label>ESTADO</label><select id="cActivo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+      </div>
+      <div class="form-group"><label>DESCRIPCIÓN</label><input type="text" id="cDesc" placeholder="Descripción opcional" /></div>
+      <div class="form-error" id="catFormError"></div>
+      <div class="form-actions">
+        <button class="btn-primary" id="saveCatBtn">Guardar</button>
+        <button class="btn-cancel" id="cancelCatBtn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>ÍCONO</th><th>NOMBRE</th><th>SLUG</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+    <tbody id="catsTbody"></tbody>
+  </table></div>
+</div>
