@@ -23,7 +23,7 @@
     body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--white); min-height:100vh; display:flex; }
     ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--bg-dark); } ::-webkit-scrollbar-thumb { background:var(--blue-700); border-radius:3px; }
 
-    /* ─ SIDEBAR ─ */
+    
     .sidebar { width:220px; min-height:100vh; background:var(--bg-dark); border-right:1px solid var(--border); display:flex; flex-direction:column; flex-shrink:0; }
     .sidebar-logo { padding:20px 16px 16px; border-bottom:1px solid var(--border); }
     .sidebar-logo img { height:40px; }
@@ -39,14 +39,14 @@
     .logout-btn { width:100%; padding:9px; background:rgba(255,77,77,.1); border:1px solid rgba(255,77,77,.25); border-radius:var(--radius); color:var(--red); cursor:pointer; font-size:.85rem; transition:background .15s; }
     .logout-btn:hover { background:rgba(255,77,77,.2); }
 
-    /* ─ MAIN ─ */
+    
     .main { flex:1; display:flex; flex-direction:column; min-width:0; }
     .topbar { background:var(--bg-dark); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; }
     .topbar-title { font-family:'Rajdhani',sans-serif; font-size:1.2rem; font-weight:700; color:var(--blue-400); }
     .topbar-user { font-size:.85rem; color:var(--gray-400); }
     .content { flex:1; padding:28px; overflow-y:auto; }
 
-    /* ─ SECTION PANEL ─ */
+    
     .panel { display:none; }
     .panel.active { display:block; }
     .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
@@ -62,7 +62,7 @@
     .btn-toggle.active { background:rgba(37,211,102,.15); color:var(--green); border:1px solid rgba(37,211,102,.3); }
     .btn-toggle.inactive { background:rgba(255,77,77,.12); color:var(--red); border:1px solid rgba(255,77,77,.25); }
 
-    /* ─ TABLE ─ */
+    
     .table-wrap { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; font-size:.85rem; }
     thead th { padding:10px 12px; text-align:left; font-size:.72rem; letter-spacing:.06em; color:var(--gray-400); border-bottom:1px solid var(--border); font-weight:600; }
@@ -75,7 +75,7 @@
     .status-dot.off { background:var(--red); }
     .actions-cell { display:flex; gap:6px; align-items:center; }
 
-    /* ─ FORM PANEL ─ */
+    
     .form-panel { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; max-width:600px; }
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
     .form-group { margin-bottom:16px; }
@@ -92,24 +92,24 @@
     .form-success { color:var(--green); font-size:.82rem; margin-top:8px; display:none; }
     .form-success.show { display:block; }
 
-    /* ─ IMAGE UPLOAD ─ */
+    
     .img-upload-area { border:2px dashed var(--border); border-radius:var(--radius); padding:20px; text-align:center; cursor:pointer; transition:border-color .2s; }
     .img-upload-area:hover { border-color:var(--blue-500); }
     .img-preview { width:80px; height:80px; object-fit:cover; border-radius:8px; margin-top:8px; display:none; }
 
-    /* ─ STATS ─ */
+    
     .stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:28px; }
     .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px; }
     .stat-card .label { font-size:.78rem; color:var(--gray-400); margin-bottom:8px; }
     .stat-card .value { font-family:'Rajdhani',sans-serif; font-size:2rem; font-weight:700; color:var(--blue-400); }
 
-    /* ─ FILTER BAR ─ */
+    
     .filter-row { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
     .filter-row input, .filter-row select { padding:8px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; color:var(--white); font-size:.85rem; outline:none; }
     .filter-row input:focus, .filter-row select:focus { border-color:var(--blue-500); }
     .filter-row input { flex:1; min-width:200px; }
 
-    /* ─ LOGIN SCREEN ─ */
+    
     .login-screen { display:flex; align-items:center; justify-content:center; min-height:100vh; width:100%; background:var(--bg); }
     .login-box { background:var(--bg-card); border:1px solid var(--border-h); border-radius:18px; padding:40px; width:90%; max-width:400px; }
     .login-box h1 { font-family:'Rajdhani',sans-serif; font-size:1.8rem; font-weight:700; text-align:center; margin-bottom:24px; color:var(--blue-400); }

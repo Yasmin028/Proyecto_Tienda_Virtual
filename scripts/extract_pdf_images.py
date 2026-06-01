@@ -6,7 +6,6 @@ PDF = Path(__file__).parent / "catalogo_Tritannova (1).pdf"
 OUT_DIR = Path(__file__).parent / "pdf_extracted" / "images"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# limpiar
 for f in OUT_DIR.glob("*"):
     f.unlink()
 
@@ -28,7 +27,7 @@ for pno in range(len(doc)):
                 continue
             rect = rects[0]
             w, h = rect.width, rect.height
-            # Filtrar tamanos muy pequenos (logos, iconos)
+            
             if w < 50 or h < 50:
                 continue
             blocks.append((rect.y0, rect.x0, xref, w, h))

@@ -1,5 +1,4 @@
-/* Carga los componentes HTML marcados con [data-component] (anidados incluidos)
-   y luego arranca la app que indica <body data-app="..."> */
+
 (async () => {
   const fetchComp = name =>
     fetch(`/components/${name}.html`).then(r => r.text());

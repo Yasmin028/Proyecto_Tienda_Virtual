@@ -9,20 +9,20 @@ __pycache__/
 !.env.example
 Imagenes de productos/(174) WhatsApp Business*
 
-# Logs
+
 *.log
 logs/
 
-# Backups DB
+
 backups/
 *.db.bak
 
-# Virtualenv
+
 venv/
 .venv/
 env/
 
-# Pycharm / VSCode / temp
+
 .idea/
 .vscode/
 *.swp

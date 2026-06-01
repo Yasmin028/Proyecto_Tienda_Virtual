@@ -43,26 +43,26 @@ JWT_SECRET = _jwt_env
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_EXPIRE_MINUTES = _int("JWT_EXPIRE_MINUTES", 60 * 24 * 7)
 
-# Admin inicial
+
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@tritannova.com")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
 ADMIN_NOMBRE = os.getenv("ADMIN_NOMBRE", "Administrador")
 
-# WhatsApp
+
 WHATSAPP_NUMBER = os.getenv("WHATSAPP_NUMBER", "573013896861")
 
-# CORS
+
 CORS_ORIGINS = _list("CORS_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000")
 
-# Base de datos
+
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 if not DATABASE_URL:
     DATABASE_URL = f"sqlite:///{BASE_DIR / 'tritannova.db'}"
 
-# URL pública
+
 PUBLIC_URL = os.getenv("PUBLIC_URL", "http://localhost:8000").rstrip("/")
 
-# Wompi
+
 WOMPI_PUBLIC_KEY = os.getenv("WOMPI_PUBLIC_KEY", "")
 WOMPI_PRIVATE_KEY = os.getenv("WOMPI_PRIVATE_KEY", "")
 WOMPI_EVENTS_SECRET = os.getenv("WOMPI_EVENTS_SECRET", "")
@@ -75,6 +75,6 @@ WOMPI_API_BASE = (
 )
 WOMPI_ENABLED = bool(WOMPI_PUBLIC_KEY and WOMPI_PRIVATE_KEY)
 
-# Subidas
+
 UPLOAD_MAX_MB = _int("UPLOAD_MAX_MB", 5)
 UPLOAD_MAX_BYTES = UPLOAD_MAX_MB * 1024 * 1024

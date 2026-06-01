@@ -6,7 +6,7 @@ import sqlite3, os
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "tritannova.db")
 
-# ref del producto → ruta URL de la imagen (con espacios tal cual; el frontend usa encodeURI)
+
 IMAGE_MAP = {
     # TECNOLOGÍA
     "HY300":        "/imagenes-productos/PROYECTOR HY300.webp",

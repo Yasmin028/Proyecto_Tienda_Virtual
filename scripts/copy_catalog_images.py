@@ -15,11 +15,11 @@ SRC = ROOT / "pdf_extracted" / "images"
 DST = ROOT / "Catalogo"
 DST.mkdir(exist_ok=True)
 
-# Limpiar destino
+
 for f in DST.glob("*"):
     f.unlink()
 
-# Mapa de cuantos headers tiene cada pagina
+
 HEADERS = {1: 2, 2: 2}
 
 def find_image(page: int, pos: int) -> Path | None:

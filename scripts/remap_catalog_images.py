@@ -24,7 +24,6 @@ for f in DST.glob("*"):
 
 doc = fitz.open(str(PDF))
 
-# Detectar xrefs reutilizados en muchas páginas → son template (banner Tri Titan Nova)
 xref_count = defaultdict(int)
 for i in range(doc.page_count):
     for im in doc[i].get_image_info(xrefs=True):
@@ -41,9 +40,9 @@ matched, unmatched = 0, []
 for page_num, prods in by_page.items():
     page = doc[page_num - 1]
 
-    # Banner = xrefs reutilizados a través de páginas (template Tri Titan)
+   
     all_imgs = [im for im in page.get_image_info(xrefs=True) if "bbox" in im]
-    # Excluir banner + imágenes degeneradas (slivers/divisores: alto<25 o ancho<25)
+   
     def is_real_image(im):
         bb = im["bbox"]
         w, h = bb[2] - bb[0], bb[3] - bb[1]
@@ -54,7 +53,7 @@ for page_num, prods in by_page.items():
         return True
     images = [im for im in all_imgs if is_real_image(im)]
 
-    # ── Y del texto que contiene la ref ──
+   
     blocks = page.get_text("blocks")
     ref_y = {}
     for prod in prods:
@@ -72,7 +71,7 @@ for page_num, prods in by_page.items():
         if best is not None:
             ref_y[prod["ref"]] = best
 
-    # ── Para cada producto, agrupar imágenes vecinas ──
+    
     sorted_prods = sorted(prods, key=lambda p: p["pos"])
     used = set()
     for i, prod in enumerate(sorted_prods):
@@ -82,10 +81,10 @@ for page_num, prods in by_page.items():
         if ref in ref_y:
             text_y = ref_y[ref]
         else:
-            # fallback: y aproximada por pos ordinal
+            
             text_y = 96 + (prod["pos"] - 1) * 107
 
-        # candidatos: imágenes no usadas, ventana ±55 px de la Y del texto
+        
         in_window = []
         for im in images:
             if im["xref"] in used:
@@ -101,12 +100,12 @@ for page_num, prods in by_page.items():
                 continue
             best = min(candidates, key=lambda im: abs((im["bbox"][1] + im["bbox"][3]) / 2 - text_y))
         else:
-            # tomar la imagen de mayor área (la principal del producto)
+            
             best = max(in_window, key=lambda im: (im["bbox"][2] - im["bbox"][0]) * (im["bbox"][3] - im["bbox"][1]))
 
         used.add(best["xref"])
 
-        # Extraer bytes raw (sin background del PDF)
+        
         try:
             info = doc.extract_image(best["xref"])
             out = DST / f"{safe_ref}.{info['ext']}"

@@ -14,7 +14,7 @@ async function adminApi(url, opts = {}) {
   return res.json();
 }
 
-// ── LOGIN ──
+
 document.getElementById('adminLoginBtn').onclick = async () => {
   const email = document.getElementById('adminEmail').value.trim();
   const pwd   = document.getElementById('adminPassword').value;
@@ -37,7 +37,7 @@ document.getElementById('adminLogout').onclick = () => {
   document.getElementById('loginScreen').style.display = 'flex';
 };
 
-// ── NAV ──
+
 document.querySelectorAll('.nav-link').forEach(link => {
   link.onclick = () => {
     document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
@@ -49,7 +49,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
   };
 });
 
-// ── DASHBOARD ──
+
 async function loadDashboard() {
   try {
     const [prods, cats, users] = await Promise.all([
@@ -64,7 +64,7 @@ async function loadDashboard() {
   } catch(e) {}
 }
 
-// ── PRODUCTS ──
+
 async function loadAdminProducts() {
   try {
     allProds = await adminApi('/api/productos/admin-list');
@@ -199,7 +199,7 @@ function filterProducts() {
   renderProductsTable(filtered);
 }
 
-// ── CATEGORIES ──
+
 async function loadAdminCats() {
   try {
     allCats = await adminApi('/api/categorias/all');
@@ -299,7 +299,7 @@ async function toggleUser(id) {
   catch(e) { alert(e.message); }
 }
 
-// auto-fill slug from nombre
+
 document.getElementById('cNombre').oninput = e => {
   if (!document.getElementById('editCatId').value) {
     document.getElementById('cSlug').value = e.target.value.toLowerCase()

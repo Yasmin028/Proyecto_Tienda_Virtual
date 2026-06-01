@@ -5,7 +5,7 @@ let cart      = JSON.parse(localStorage.getItem('ttn_cart') || '[]');
 let currentCat    = 'todos';
 let currentSearch = '';
 
-// ── API ──
+
 async function api(url, opts = {}) {
   const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
   if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
@@ -17,7 +17,7 @@ async function api(url, opts = {}) {
   return res.json();
 }
 
-// ── AUTH UI ──
+
 function renderAuthArea() {
   const area = document.getElementById('authArea');
   if (!authUser) {
@@ -44,7 +44,7 @@ function logout() {
   renderAuthArea(); loadProducts();
 }
 
-// ── MODAL ──
+
 function openModal(id) {
   document.getElementById(id).classList.add('open');
   document.getElementById('overlay').classList.add('open');
@@ -61,7 +61,7 @@ document.getElementById('authModalClose').onclick = () => closeModal('authModal'
 document.getElementById('cartClose').onclick = closeCartDrawer;
 document.getElementById('checkoutClose').onclick = () => closeModal('checkoutModal');
 
-// ── AUTH TABS ──
+
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -71,7 +71,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   };
 });
 
-// ── LOGIN ──
+
 document.getElementById('loginBtn').onclick = async () => {
   const email = document.getElementById('loginEmail').value.trim();
   const pwd   = document.getElementById('loginPassword').value;
@@ -85,7 +85,7 @@ document.getElementById('loginBtn').onclick = async () => {
   } catch(e) { errEl.textContent = e.message; errEl.classList.add('show'); }
 };
 
-// ── REGISTER ──
+
 document.getElementById('registerBtn').onclick = async () => {
   const nombre   = document.getElementById('regNombre').value.trim();
   const email    = document.getElementById('regEmail').value.trim();
@@ -101,7 +101,7 @@ document.getElementById('registerBtn').onclick = async () => {
   } catch(e) { errEl.textContent = e.message; errEl.classList.add('show'); }
 };
 
-// ── LOAD CATEGORIES ──
+
 async function loadCategories() {
   try {
     const cats = await api('/api/categorias');
@@ -122,7 +122,7 @@ async function loadCategories() {
   } catch(e) { console.error('Error cargando categorías:', e); }
 }
 
-// ── LOAD PRODUCTS ──
+
 async function loadProducts() {
   const grid = document.getElementById('productGrid');
   grid.innerHTML = `<div class="empty-state"><div class="icon">⏳</div><p>Cargando productos...</p></div>`;
@@ -170,7 +170,7 @@ function renderProductCard(p) {
     </div>`;
 }
 
-// ── CART ──
+
 function saveCart() { localStorage.setItem('ttn_cart', JSON.stringify(cart)); }
 
 function addToCart(product) {
@@ -255,7 +255,7 @@ document.getElementById('checkoutBtn').onclick = () => {
   openModal('checkoutModal');
 };
 
-// ── MODALIDAD ──
+
 const ENVIO_CONTRAENTREGA = 10000;
 function selectedModalidad() {
   return document.querySelector('input[name="modalidad"]:checked')?.value || null;
@@ -278,7 +278,7 @@ document.querySelectorAll('.modalidad-card').forEach(card => {
   });
 });
 
-// ── CHECKOUT ──
+
 document.getElementById('submitCheckoutBtn').onclick = async () => {
   const nombre    = document.getElementById('coNombre').value.trim();
   const contacto  = document.getElementById('coContacto').value.trim();
@@ -307,19 +307,19 @@ document.getElementById('submitCheckoutBtn').onclick = async () => {
   } catch(e) { errEl.textContent = e.message; errEl.classList.add('show'); }
 };
 
-// ── SEARCH ──
+
 document.getElementById('searchInput').addEventListener('input', e => {
   currentSearch = e.target.value;
   loadProducts();
 });
 
-// ── CLOSE DROPDOWN ON CLICK OUTSIDE ──
+
 document.addEventListener('click', e => {
   const dd = document.getElementById('userDropdown');
   if (dd && !document.getElementById('userMenu')?.contains(e.target)) dd.classList.remove('open');
 });
 
-// ── INIT ──
+
 renderAuthArea();
 loadCategories();
 loadProducts();
